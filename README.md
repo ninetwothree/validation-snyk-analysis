@@ -9,12 +9,7 @@ This workflow installs a pinned and checksum-verified Snyk CLI, runs `snyk test 
 
 The workflow is report-only by default: it does not fail the caller pipeline because of found vulnerabilities unless `fail_on_issues` is enabled.
 
-Runner selection is automatic by default:
-
-- caller repositories owned by `ninetwothree` use `ubuntu-24-arm-runner`
-- other caller repositories use GitHub-hosted `ubuntu-24.04-arm`
-
-You can still override the runner explicitly through the optional `runner` input.
+The job runs on the runner named by the caller's `RUNS_ON` repository or organization variable, or on GitHub-hosted `ubuntu-24.04` when it is unset. The `runner` input is deprecated and ignored.
 
 This repository is public. It contains no tokens, organization IDs, or other credentials. All Snyk configuration is supplied by the caller repository.
 
