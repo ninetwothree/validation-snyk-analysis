@@ -93,9 +93,4 @@ A single call from the repository root with `--all-projects` is usually enough; 
 
 ## Runner behavior
 
-By default, the reusable workflow selects the runner automatically:
-
-- `ninetwothree/*` caller repositories use `ubuntu-24-arm-runner`
-- all other caller repositories use GitHub-hosted `ubuntu-24.04-arm`
-
-Use the optional `runner` input only when you intentionally need to override that default, for example when a Gradle or Maven build requires an x64 runner.
+The job runs on the runner named by the caller's `RUNS_ON` repository or organization variable, or on GitHub-hosted `ubuntu-24.04` when it is unset. To use a different runner, set `RUNS_ON` in the caller repository. The `runner` input is deprecated and ignored; it is still accepted so existing callers don't break. The Snyk CLI binary is picked for the runner's architecture (x64 or arm64).
