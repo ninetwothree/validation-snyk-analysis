@@ -20,7 +20,7 @@ jobs:
   prepare-release:
     name: Calculate release version
     needs: validate
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-24.04' }}
     outputs:
       version: ${{ steps.version.outputs.version }}
       prerelease: ${{ steps.version.outputs.prerelease }}
@@ -77,7 +77,7 @@ jobs:
   create-release:
     name: Create tag and GitHub release
     needs: prepare-release
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@v5
         with:
