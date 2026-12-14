@@ -109,7 +109,7 @@ on:
         type: string
         default: snyk-results
       runner:
-        description: Optional runner override. When omitted, ninetwothree repositories use ubuntu-24-arm-runner and other repositories use ubuntu-24.04-arm.
+        description: Deprecated and ignored (kept so existing callers don't break). The job runs on the caller's RUNS_ON variable, or ubuntu-24.04 when it is unset.
         required: false
         type: string
         default: ""
@@ -146,7 +146,7 @@ permissions:
 jobs:
   analyze:
     name: Snyk analysis
-    runs-on: ${{ inputs.runner != '' && inputs.runner || (github.repository_owner == 'ninetwothree' && 'ubuntu-24-arm-runner' || 'ubuntu-24.04-arm') }}
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-24.04' }}
     timeout-minutes: 30
     concurrency:
       group: snyk-${{ github.repository }}-${{ github.ref }}-${{ inputs.working_directory }}
